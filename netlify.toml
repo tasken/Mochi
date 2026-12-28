@@ -2,7 +2,7 @@
   # COMMIT_REF is a built-in Netlify build variable (full commit SHA).
   # bench.html/bench.js are gitignored inside app/ (dev-only, kept off GitHub
   # Pages) but tracked under netlify/bench/ so Netlify previews can ship them.
-  command = "bash fetch-firmware.sh && cp netlify/bench/bench.html netlify/bench/bench.js app/ && bash bust-cache.sh app \"${COMMIT_REF:0:7}\""
+  command = "bash fetch-firmware.sh && cp netlify/bench/bench.html netlify/bench/bench.js app/ && bash netlify/mark-test-site.sh app && bash bust-cache.sh app \"${COMMIT_REF:0:7}\""
   publish = "app"
   # Only build test/preview branches — main ships via GitHub Pages instead.
   # Checked against $BRANCH directly (not a [context.production] ignore

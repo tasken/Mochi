@@ -151,6 +151,23 @@ body.no-scroll {
     white-space: nowrap;
 }
 
+/* Test site marker; the Netlify build sets data-site, so it never shows on
+   the live site */
+[data-site="test"] .topbar {
+    background: #fef9c3;
+    border-bottom: 2px solid #facc15;
+}
+[data-site="test"] .topbar-brand::after {
+    content: "TEST";
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #facc15;
+    color: #422006;
+    font-size: var(--fs-s);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
 .topbar-sep {
     width: 1px;
     height: 24px;
