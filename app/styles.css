@@ -13,42 +13,18 @@
 :root {
     --background: #ffffff;
     --foreground: #111827;
-    --card: #ffffff;
-    --card-foreground: #111827;
-    --popover: #ffffff;
-    --popover-foreground: #111827;
     --primary: #111827;
     --primary-foreground: #ffffff;
     --secondary: #f3f4f6;
-    --secondary-foreground: #111827;
-    --muted: #f3f4f6;
     --muted-foreground: #6b7280;
-    --accent: #f3f4f6;
-    --accent-foreground: #111827;
     --destructive: #e11d48;
     --border: #e5e7eb;
-    --input: #e5e7eb;
-    --ring: #7c3aed;
     --radius: 0.75rem;
     --violet: #7c3aed;
-    --violet-light: #ede9fe;
-    --fuchsia: #d946ef;
-    --emerald: #10b981;
 
-    --shadow-2xs: 0px 1px 2px 0px rgba(0, 0, 0, 0.04);
-    --shadow-xs: 0px 1px 3px 0px rgba(0, 0, 0, 0.06);
-    --shadow-sm:
-        0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.04);
-    --shadow:
-        0px 4px 6px -1px rgba(0, 0, 0, 0.07),
-        0px 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-md:
         0px 10px 15px -3px rgba(0, 0, 0, 0.07),
         0px 4px 6px -4px rgba(0, 0, 0, 0.05);
-    --shadow-lg:
-        0px 20px 25px -5px rgba(0, 0, 0, 0.08),
-        0px 8px 10px -6px rgba(0, 0, 0, 0.05);
-    --shadow-xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.18);
     --shadow-2xl: 0px 25px 50px -12px rgba(0, 0, 0, 0.22);
 
     /* --- Type scale --- */
@@ -182,7 +158,7 @@ body.no-scroll {
     flex-shrink: 0;
 }
 
-/* Shared form for all labeled topbar buttons (Connect, Dev, Firmware chip) */
+/* Shared form for all labeled topbar buttons (Disconnect, Mock device, Tools) */
 .topbar button:not(.btn-icon) {
     font-family: inherit;
     font-size: var(--fs-s);
@@ -330,7 +306,7 @@ button.dev:hover:not(:disabled) {
     color: var(--foreground) !important;
 }
 
-/* Labeled chip buttons in topbar (Firmware, Format, Normalize) */
+/* Labeled chip button in topbar (Tools) */
 .topbar-chip {
     background: transparent;
     color: #374151;
@@ -352,7 +328,7 @@ button.dev:hover:not(:disabled) {
     display: none;
 }
 
-/* "More actions" dropdown (Firmware, Format, Lowercase) -- lives outside
+/* Tools dropdown menu -- lives outside
    .topbar in the DOM (see index.html) so mobile's topbar overflow-y:hidden
    can't clip it; position: fixed with top/left set by JS on open. */
 .more-actions-wrap {
@@ -418,7 +394,7 @@ button.dev:hover:not(:disabled) {
     background: var(--border);
 }
 
-/* Notification dot on the Firmware chip */
+/* Firmware update dot on the Tools chip */
 .topbar-update-dot {
     position: absolute;
     top: -3px;
@@ -776,21 +752,6 @@ button.dev:hover:not(:disabled) {
     background: linear-gradient(90deg, #f97316, #e11d48);
 }
 
-.panel-button-row {
-    display: flex;
-    gap: 6px;
-    padding: 8px 12px;
-}
-
-.panel-button-row + .panel-button-row {
-    padding-top: 0;
-    margin-top: 0;
-}
-
-#panelUpload .panel-button-row {
-    border-bottom: none;
-}
-
 .panel-button-grow {
     flex: 1;
 }
@@ -865,7 +826,6 @@ button.dev:hover:not(:disabled) {
     background: #fff;
 }
 
-/* --- Log overlay --- */
 /* --- Protocol log side sheet --- */
 .log-sheet-backdrop {
     display: none;
@@ -1771,7 +1731,6 @@ tr:focus-within .cell-actions button {
     color: #374151;
 }
 
-/* --- Selection banner (appears below nav bar when rows are selected) --- */
 /* Nav / selection state swap inside the same bar */
 .sb-nav {
     display: flex;
@@ -2161,17 +2120,6 @@ tr:focus-within .cell-actions button {
         transform: rotate(360deg);
     }
 }
-@keyframes pulse-ring {
-    0% {
-        box-shadow: 0 0 0 0 rgba(120, 120, 204, 0.45);
-    }
-    70% {
-        box-shadow: 0 0 0 8px rgba(120, 120, 204, 0);
-    }
-    100% {
-        box-shadow: 0 0 0 0 rgba(120, 120, 204, 0);
-    }
-}
 .spin {
     display: inline-block;
     animation: spin 1s linear infinite reverse;
@@ -2364,8 +2312,6 @@ button .ms,
         display: none !important;
     }
 }
-
-/* Upload is the primary nav action — filled on all viewports */
 
 @media (max-width: 991px) {
     .mobile-app-footer {
@@ -3036,8 +2982,6 @@ button .ms,
     margin-top: 2px;
 }
 
-/* Section headers — reuses .sidebar-section-label, no extra CSS needed */
-
 /* Info rows */
 .details-info-rows {
     display: flex;
@@ -3369,7 +3313,6 @@ button .ms,
     }
 }
 
-.dfu-modal-body .modal-body-title + .dfu-intro,
 .dfu-modal-body .modal-body-title + .dfu-type-desc {
     margin-top: -8px;
 }
@@ -3775,7 +3718,7 @@ span.dfu-device-chip {
     }
 
     .dfu-variant-custom-icon-wrap {
-        /* User-requested mobile sizing: keep the custom card short. */
+        /* Keep the custom card short. */
         aspect-ratio: auto;
         height: 80px;
     }

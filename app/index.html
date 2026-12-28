@@ -8,7 +8,7 @@
         />
         <meta name="theme-color" content="#9ca3af" />
         <meta name="build-commit" content="dev" />
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://amiiboapi.org https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://api.github.com;" />
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://amiiboapi.org https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://api.github.com;" />
         <title>Mochi</title>
         <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -263,7 +263,7 @@
                     <aside class="context-panel" id="contextPanel">
                         <div class="sheet-handle"></div>
 
-                        <!-- State 1: Drive / Folder (sidebar) -->
+                        <!-- Drive / Folder (sidebar) -->
                         <div class="panel-state" id="panelFolder">
                             <div class="panel-header panel-header-mobile-only">
                                 <span class="panel-label">Drive</span>
@@ -346,7 +346,7 @@
                             </button>
                         </div>
 
-                        <!-- State 4: Upload -->
+                        <!-- Upload -->
                         <div class="panel-state" id="panelUpload" hidden>
                             <div class="panel-header">
                                 <span class="panel-label">Upload</span>
@@ -369,7 +369,7 @@
                                 device
                             </button>
 
-                            <!-- Zone 2: execute (shown when queue has items or uploading) -->
+                            <!-- Execute zone (shown when queue has items or uploading) -->
                             <div
                                 class="upload-execute-zone"
                                 id="uploadExecuteZone"
@@ -401,7 +401,7 @@
                                 </button>
                             </div>
 
-                            <div id="uploadSummary" class="upload-summary">
+                            <div class="upload-summary">
                                 <span class="summary-label">Summary</span>
                                 <span id="uploadProgressTotal"
                                     >Nothing queued</span
@@ -498,7 +498,7 @@
                                 <span class="ms-sm">search</span>
                                 <span class="nav-btn-label">Search</span>
                             </button>
-                            <div class="search-input-wrap" id="searchInputWrap">
+                            <div class="search-input-wrap">
                                 <span class="ms-sm search-input-icon" id="searchInputIcon">search</span>
                                 <input
                                     type="text"
@@ -584,7 +584,7 @@
                     </div>
 
                     <!-- Table column header (always visible, above banners) -->
-                    <div class="table-head-wrap" id="tableHeadWrap">
+                    <div class="table-head-wrap">
                         <table class="file-table-head">
                             <colgroup>
                                 <col class="col-check" />
@@ -697,7 +697,7 @@
                                 <span class="ms">close</span>
                             </button>
                         </div>
-                        <div class="details-hero" id="detailsHero">
+                        <div class="details-hero">
                             <div
                                 class="details-hero-img-area"
                                 id="detailsHeroImgArea"
@@ -779,7 +779,7 @@
         </div>
         <!-- end .app -->
 
-        <!-- Log overlay -->
+        <!-- Protocol log side sheet -->
         <div class="log-sheet-backdrop" id="logSheetBackdrop"></div>
         <aside
             class="log-sheet"
@@ -1064,9 +1064,7 @@
                             file can leave it unresponsive until you reflash
                             the correct one.</span>
                         </div>
-                        <div class="dfu-custom-devices"
-                            id="dfuCustomDevicesDetails"
-                        >
+                        <div class="dfu-custom-devices">
                             <span class="dfu-custom-devices-label">Related NFC device projects</span>
                             <div class="dfu-custom-devices-chips">
                                 <a class="ext-link dfu-device-chip" href="https://github.com/solosky/pixl.js" target="_blank" rel="noopener noreferrer">allmiibo <span class="ms-sm" aria-hidden="true">open_in_new</span></a>
@@ -1246,12 +1244,12 @@
                     <div class="modal-icon-badge danger">
                         <span class="ms">warning</span>
                     </div>
-                    <div class="modal-body-title" id="dfuWarnTitle">
+                    <div class="modal-body-title">
                         Confirm before updating
                     </div>
                     <dl class="dfu-callout dfu-callout-info dfu-callout-grid" id="dfuWarnSummary"></dl>
                     <p class="dfu-type-desc" id="dfuWarnBodyPrimary"></p>
-                    <p class="dfu-type-desc" id="dfuWarnBodySecondary">
+                    <p class="dfu-type-desc">
                         If something goes wrong mid-update, your device may stay
                         in update mode. Don't worry, you can retry with the
                         correct file to fix it.
@@ -1267,7 +1265,7 @@
                     </p>
                 </div>
 
-                <div class="dfu-modal-footer" id="dfuFooter">
+                <div class="dfu-modal-footer">
                     <div class="dfu-footer-row" id="dfuFooterConfirm">
                         <button class="btn-labeled ghost" id="btnDfuCancelConfirm">
                             Cancel
@@ -1458,7 +1456,7 @@
                         // name to the alphabetically-sorted list below or it
                         // will render as the literal ligature text.
                         await loadStyle(
-                            "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,1,0&icon_names=apps,ar_stickers,arrow_back,arrow_forward,block,bluetooth,bluetooth_disabled,bluetooth_searching,check,check_circle,close,cloud_upload,create_new_folder,delete,download,edit,error,favorite,folder,folder_open,folder_zip,hard_drive,home,inbox,info,insert_drive_file,keyboard_arrow_down,lock,match_case,memory,mop,open_in_new,phone_android,phone_iphone,play_arrow,progress_activity,refresh,replay,restart_alt,schedule,screen_lock_portrait,search,settings,stop,sync,system_update,task_alt,terminal,toggle_off,toggle_on,upload,upload_file,warning,zoom_out_map&display=swap",
+                            "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,1,0&icon_names=apps,ar_stickers,arrow_back,arrow_forward,block,bluetooth,bluetooth_disabled,bluetooth_searching,check,check_circle,close,cloud_upload,create_new_folder,delete,download,edit,error,favorite,folder,folder_open,folder_zip,hard_drive,home,inbox,info,insert_drive_file,keyboard_arrow_down,lock,match_case,memory,mop,open_in_new,phone_android,phone_iphone,play_arrow,progress_activity,refresh,restart_alt,schedule,screen_lock_portrait,search,settings,stop,sync,system_update,task_alt,terminal,toggle_off,toggle_on,upload,warning,zoom_out_map&display=swap",
                         ).catch(function (err) {
                             console.warn(
                                 "[boot] Optional font stylesheet failed:",

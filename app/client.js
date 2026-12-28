@@ -7,7 +7,7 @@ const NUS_CHAR_RX_UUID = "6e400003-b5a3-f393-e0a9-e50e24dcca9e";
 const FRAME_HEADER_SIZE = 4;
 
 const COMMAND_TIMEOUT_MS = 15000;
-// Formatting an 8 MB LFS drive touches every block; give it a bigger budget.
+// Formatting an 8 MB drive touches every block; give it a bigger budget.
 const FORMAT_TIMEOUT_MS = 60000;
 // Reassembly cap for a single chunked response. Generous (full files stream
 // through one FILE_READ command) while still bounding runaway reassembly.

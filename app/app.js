@@ -354,7 +354,6 @@ const el = {
     // Navigation bar
     navBreadcrumb: document.getElementById("navBreadcrumb"),
     btnSearch: document.getElementById("btnSearch"),
-    searchInputWrap: document.getElementById("searchInputWrap"),
     searchInputIcon: document.getElementById("searchInputIcon"),
     txtSearch: document.getElementById("txtSearch"),
     btnSearchClose: document.getElementById("btnSearchClose"),
@@ -416,7 +415,6 @@ const el = {
     dfuConfirmSection: document.getElementById("dfuConfirmSection"),
     dfuNativePanel: document.getElementById("dfuNativePanel"),
     dfuCustomPanel: document.getElementById("dfuCustomPanel"),
-    dfuCustomDevicesDetails: document.getElementById("dfuCustomDevicesDetails"),
     dfuReleaseContainer: document.getElementById("dfuReleaseContainer"),
     dfuFileDividerLabel: document.getElementById("dfuFileDividerLabel"),
     dfuFileDivider: document.querySelector(".dfu-file-divider"),
@@ -424,16 +422,13 @@ const el = {
     dfuPickedFile: document.getElementById("dfuPickedFile"),
     dfuPickedName: document.getElementById("dfuPickedName"),
     btnDfuChangeFile: document.getElementById("btnDfuChangeFile"),
-    dfuVariantSection: document.getElementById("dfuVariantSection"),
     btnDfuVariantLCD: document.getElementById("btnDfuVariantLCD"),
     btnDfuVariantOLED: document.getElementById("btnDfuVariantOLED"),
     btnDfuVariantCustom: document.getElementById("btnDfuVariantCustom"),
     dfuDevPanel: document.getElementById("dfuDevPanel"),
     dfuDevFailMode: document.getElementById("dfuDevFailMode"),
     dfuProgressSection: document.getElementById("dfuProgressSection"),
-    dfuWarnTitle: document.getElementById("dfuWarnTitle"),
     dfuWarnBodyPrimary: document.getElementById("dfuWarnBodyPrimary"),
-    dfuWarnBodySecondary: document.getElementById("dfuWarnBodySecondary"),
     dfuMobileNote: document.getElementById("dfuMobileNote"),
     dfuStatusSubhead: document.getElementById("dfuStatusSubhead"),
     dfuActiveIcon: document.getElementById("dfuActiveIcon"),
@@ -452,7 +447,6 @@ const el = {
     dfuTroubleshootLinks: document.getElementById("dfuTroubleshootLinks"),
     dfuSuccessBox: document.getElementById("dfuSuccessBox"),
     dfuWarnSection: document.getElementById("dfuWarnSection"),
-    dfuFooter: document.getElementById("dfuFooter"),
     dfuFooterConfirm: document.getElementById("dfuFooterConfirm"),
     btnDfuCancelConfirm: document.getElementById("btnDfuCancelConfirm"),
     btnDfuStart: document.getElementById("btnDfuStart"),
@@ -839,28 +833,15 @@ function createToast(options) {
         tone = "success",
         summary = "",
         detail = "",
-        message = "",
-        html = "",
         sticky = tone === "error" || tone === "warning",
         actionLabel = "",
-        actionUrl = "",
         onAction = null,
         // Auto-dismiss timeout in ms (ignored when sticky=true). Defaults to 2.5s
         // for transient confirmations; undoable toasts can ask for longer.
         duration = 2500,
     } = options;
 
-    // Resolve summary/detail from legacy `message` string if needed
-    let resolvedSummary = summary;
-    let resolvedDetail = detail;
-    if (!resolvedSummary && message) {
-        const parts = message.replace(/[.!?]+$/, "").split(/\.\s+/);
-        resolvedSummary = parts[0] || "";
-        resolvedDetail = parts.slice(1).join(". ");
-    }
-
-    const hasHtml = typeof html === "string" && html.trim() !== "";
-    if (!hasHtml && !resolvedSummary) return null;
+    if (!summary) return null;
 
     const iconMap = {
         success: "check",
@@ -881,19 +862,15 @@ function createToast(options) {
     // Body
     const body = document.createElement("div");
     body.className = "toast-body";
-    if (hasHtml) {
-        body.innerHTML = html;
-    } else {
-        const s = document.createElement("span");
-        s.className = "toast-summary";
-        s.textContent = resolvedSummary;
-        body.appendChild(s);
-        if (resolvedDetail) {
-            const d = document.createElement("span");
-            d.className = "toast-detail";
-            d.textContent = resolvedDetail;
-            body.appendChild(d);
-        }
+    const s = document.createElement("span");
+    s.className = "toast-summary";
+    s.textContent = summary;
+    body.appendChild(s);
+    if (detail) {
+        const d = document.createElement("span");
+        d.className = "toast-detail";
+        d.textContent = detail;
+        body.appendChild(d);
     }
     toast.appendChild(body);
 
@@ -903,7 +880,6 @@ function createToast(options) {
         btn.className = "toast-action";
         btn.textContent = actionLabel;
         btn.addEventListener("click", () => {
-            if (actionUrl) window.open(actionUrl, "_blank", "noopener");
             if (onAction) onAction();
             removeToast(toast);
         });
@@ -1136,7 +1112,6 @@ async function connectOrDisconnect() {
     }
 }
 
-// JEDEC manufacturer IDs of SPI flash makers found on Pixl.js-style boards
 // The firmware's board names; KEYPAD is the OLED board with a 4th (Back) button
 const BOARD_NAMES = {
     KEYPAD: "4-button OLED",
@@ -1146,6 +1121,7 @@ function boardName(board) {
     return BOARD_NAMES[board] ?? board;
 }
 
+// JEDEC manufacturer IDs of SPI flash makers found on Pixl.js-style boards
 const FLASH_MAKERS = {
     "0B": "XTX",
     "1C": "EON",
@@ -1717,7 +1693,6 @@ el.dfuModal.addEventListener("click", (e) => {
 function updateControls() {
     const connected = state.connState === "connected";
     const uploading = state.uploadActive;
-    const atRoot = !state.currentPath || state.currentPath === "E:/";
     const syncing = state.syncState === "scanning";
     const queueHasItems = hasQueuedUploadState();
     const dfuActive = dfuState.phase !== "idle";
@@ -2452,8 +2427,7 @@ el.fileTableBody.addEventListener("click", async (e) => {
 
         // Click anywhere on the row outside the checkbox/action buttons —
         // navigate into folders (exiting search), open file details in
-        // place otherwise (per the design: only folder navigation leaves
-        // search; everything else stays).
+        // place otherwise (only folder navigation leaves search).
         if (entry.type === "DIR") {
             exitSearchMode();
             browseFolder(joinChildPath(entry.parentPath, entry.name));
@@ -3018,9 +2992,8 @@ el.btnSearchIdentity.addEventListener("click", () => {
         delete entry.matchedValue;
     }
     // Entries removed above can still be referenced by state.searchSelected
-    // (a Set of object refs) or state.drawerEntry (the open details panel)
-    // — same staleness hazard already fixed once for delete in the
-    // in-place-actions plan. Prune both against the filtered list.
+    // (a Set of object refs) or state.drawerEntry (the open details panel).
+    // Prune both against the filtered list.
     const kept = new Set(state.searchResults);
     for (const selected of state.searchSelected) {
         if (!kept.has(selected)) state.searchSelected.delete(selected);
@@ -3035,7 +3008,7 @@ el.txtSearch.addEventListener("input", () => {
     clearTimeout(_searchDebounceTimer);
     const query = el.txtSearch.value.trim();
     if (!query) {
-        // Clearing the query exits search entirely, per spec — same as
+        // Clearing the query exits search entirely, same as
         // Escape or the close button, not merely a reset of the results.
         exitSearchMode();
         return;
@@ -3478,8 +3451,7 @@ el.sidebarDropZone.addEventListener("click", () => {
     el.filesInput.click();
 });
 
-// Enter/Space activation is provided natively now that the drop zone is a
-// real <button> element (was previously a div with role="button").
+// The drop zone is a real <button>, so Enter/Space activation is native.
 
 let _dropZoneCounter = 0;
 el.sidebarDropZone.addEventListener("dragenter", (e) => {
@@ -6503,7 +6475,6 @@ el.btnDfuFromDfu.addEventListener("click", () => {
 
 el.btnDfuClose.addEventListener("click", () => {
     // Use the same guard as Esc and backdrop so the three close paths agree.
-    // Previously the X allowed dismissal mid-warn (where Esc/backdrop did not).
     if (dfuCanCloseFromBackdrop()) closeDfuModal();
 });
 
