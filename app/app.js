@@ -6659,7 +6659,9 @@ const isIOS =
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) &&
     !/Bluefy/i.test(navigator.userAgent);
 
-if (isIOS || isDevMode) {
+// Safari extensions such as beacio can add Web Bluetooth, so only suggest
+// another browser when it's really missing
+if ((isIOS && !navigator.bluetooth) || isDevMode) {
     el.iosBanner.hidden = false;
     if (isIOS) trackAnalyticsEvent("ios_banner_shown");
     el.iosBannerClose.addEventListener("click", () => {
