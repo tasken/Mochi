@@ -29,6 +29,7 @@ const SYSTEM_PATHS = {
         "After the next restart, the device can't read, edit or generate NFC tag data until you upload this key file again.",
     "e:/settings.bin": "Device settings reset to their defaults.",
 };
+const FAVORITE_FILE_NAME = /^\d+_[0-9A-F]{8}_[0-9A-F]{8}\.fav$/;
 // Items inside system folders, deepest folder wins. The firmware ignores items
 // that don't match `name` or sit deeper than `depth` (default 1). A null
 // message means the action is harmless.
@@ -44,7 +45,7 @@ const SYSTEM_CHILD_RULES = [
         // Favorites are sprintf("%d_%08X_%08X.fav"); subfolders are
         // user-named groups
         folder: "e:/amiibo/fav",
-        name: { FILE: /^\d+_[0-9A-F]{8}_[0-9A-F]{8}\.fav$/ },
+        name: { FILE: FAVORITE_FILE_NAME },
         depth: { FILE: 2, DIR: 1 },
         delete: {
             FILE: "This favorite is removed from the tag database.",
@@ -4515,6 +4516,21 @@ function renderUploadQueue() {
 
 // --- Upload plan building ---
 
+// Applies the lowercase setting. Favorites keep their uppercase hex, because
+// the device removes one by rebuilding that exact name.
+function plannedRemotePath(base, rel, kind) {
+    if (!state.lowercaseOnUpload) return joinChildPath(base, rel);
+    const remote = joinChildPath(base, rel.toLowerCase());
+    const name = getBaseName(rel);
+    if (
+        kind === "file" &&
+        FAVORITE_FILE_NAME.test(name) &&
+        describeSystemTarget(remote, { name, type: "FILE" }, "rename")
+    )
+        return joinChildPath(getParentPath(remote), name);
+    return remote;
+}
+
 let planSeed = 0;
 
 function buildUploadPlan(folders, files) {
@@ -4533,10 +4549,7 @@ function buildUploadPlan(folders, files) {
     const plan = [];
 
     for (const rel of sortedFolders) {
-        const remote = joinChildPath(
-            base,
-            state.lowercaseOnUpload ? rel.toLowerCase() : rel,
-        );
+        const remote = plannedRemotePath(base, rel, "folder");
         let pathError = null;
         try {
             validateRemotePath(remote, "folder");
@@ -4571,12 +4584,7 @@ function buildUploadPlan(folders, files) {
     }
 
     for (const entry of files) {
-        const remote = joinChildPath(
-            base,
-            state.lowercaseOnUpload
-                ? entry.relativePath.toLowerCase()
-                : entry.relativePath,
-        );
+        const remote = plannedRemotePath(base, entry.relativePath, "file");
         let pathError = null;
         try {
             validateRemotePath(remote, "file");
